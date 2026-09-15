@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security Test Service — Independent Penetration Testing &amp; Offensive Security Assessments</title>
+<meta name="description" content="Security Test Service delivers independent penetration testing across applications, networks, cloud, people and physical premises — scoped to standards, reported with evidence, retested at no extra cost.">
+<meta property="og:title" content="Security Test Service — Independent Penetration Testing">
+<meta property="og:description" content="Twenty testing disciplines across application, infrastructure, cloud, human and adversary-simulation domains. Evidence-based findings, CVSS v4.0 scoring, free remediation retest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://securitytestservice.com/">
+<link rel="canonical" href="https://securitytestservice.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230C1F33'/%3E%3Cpath d='M16 6l8 3v7.2c0 5-3.4 8.6-8 9.8-4.6-1.2-8-4.8-8-9.8V9l8-3z' fill='none' stroke='%236FB2E0' stroke-width='2'/%3E%3Cpath d='M12.2 16.2l2.8 2.8 5-5.6' fill='none' stroke='%236FB2E0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  color-scheme: light;
+  --paper:#F4F6F8;
+  --surface:#FFFFFF;
+  --surface-2:#EDF1F5;
+  --ink:#0C1F33;
+  --ink-2:#47596E;
+  --ink-3:#6C7D90;
+  --rule:#DCE2EA;
+  --rule-strong:#C3CDD8;
+  --accent:#13598C;
+  --accent-deep:#0B3D63;
+  --accent-soft:#E3EDF5;
+  --on-accent:#FFFFFF;
+  --crit:#A4262C;
+  --high:#B4530C;
+  --med:#7E6403;
+  --low:#276B4E;
+  --info:#56687C;
+  --shadow:0 1px 2px rgba(12,31,51,.05), 0 8px 24px -16px rgba(12,31,51,.30);
+  --step--1:clamp(.78rem,.76rem + .1vw,.84rem);
+  --step-0:clamp(1rem,.97rem + .15vw,1.06rem);
+  --step-1:clamp(1.18rem,1.11rem + .33vw,1.36rem);
+  --step-2:clamp(1.45rem,1.31rem + .64vw,1.85rem);
+  --step-3:clamp(1.8rem,1.52rem + 1.3vw,2.6rem);
+  --step-4:clamp(2.25rem,1.72rem + 2.4vw,3.6rem);
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0A141F;
+    --surface:#101E2C;
+    --surface-2:#16283A;
+    --ink:#E8EDF3;
+    --ink-2:#A6B6C7;
+    --ink-3:#8194A7;
+    --rule:#22364A;
+    --rule-strong:#31485F;
+    --accent:#6FB2E0;
+    --accent-deep:#9ACCEE;
+    --accent-soft:#15293B;
+    --on-accent:#08161F;
+    --crit:#F08E8E;
+    --high:#F0A768;
+    --med:#DCC266;
+    --low:#7BC9A4;
+    --info:#9AAABC;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0A141F;
+  --surface:#101E2C;
+  --surface-2:#16283A;
+  --ink:#E8EDF3;
+  --ink-2:#A6B6C7;
+  --ink-3:#8194A7;
+  --rule:#22364A;
+  --rule-strong:#31485F;
+  --accent:#6FB2E0;
+  --accent-deep:#9ACCEE;
+  --accent-soft:#15293B;
+  --on-accent:#08161F;
+  --crit:#F08E8E;
+  --high:#F0A768;
+  --med:#DCC266;
+  --low:#7BC9A4;
+  --info:#9AAABC;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+}
+
+/* ---------- reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:var(--step-0);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto}
+[hidden]{display:none !important}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* ---------- layout primitives ---------- */
+.wrap{width:min(1140px,100%);margin-inline:auto;padding-inline:clamp(20px,4.5vw,44px)}
+section{padding-block:clamp(56px,7vw,104px)}
+.eyebrow{
+  font-family:var(--mono);font-size:var(--step--1);font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+}
+.lede{font-size:var(--step-1);color:var(--ink-2);line-height:1.55;max-width:62ch}
+.sec-head{display:flex;flex-direction:column;gap:14px;max-width:64ch;margin-bottom:clamp(32px,4vw,52px)}
+.sec-head h2{font-size:var(--step-3)}
+.sec-head p{color:var(--ink-2);max-width:60ch}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand svg{flex:none}
+.brand b{font-family:var(--serif);font-weight:700;font-size:1.06rem;letter-spacing:-.01em;line-height:1.1}
+.brand span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.6}
+.nav{display:flex;gap:26px}
+.nav a{color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav a:hover{color:var(--accent)}
+@media (max-width:860px){.nav{display:none}}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:11px 20px;border-radius:3px;border:1px solid transparent;
+  font-family:var(--sans);font-size:.94rem;font-weight:600;
+  text-decoration:none;cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn-ghost{border-color:var(--rule-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(52px,7vw,92px) clamp(48px,6vw,80px);border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(34px,5vw,66px);align-items:start}
+@media (max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:var(--step-4);margin-block:18px 20px}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-note{margin-top:20px;font-size:var(--step--1);color:var(--ink-3);font-family:var(--mono)}
+
+.scope-card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow);overflow:hidden}
+.scope-card header{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--low);display:inline-block;margin-right:7px;vertical-align:baseline}
+.scope-row{display:flex;justify-content:space-between;gap:18px;padding:12px 18px;border-bottom:1px solid var(--rule);font-size:.9rem}
+.scope-row:last-child{border-bottom:0}
+.scope-row dt{color:var(--ink-3);font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.scope-row dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.scope-card dl{margin:0}
+
+/* ---------- standards strip ---------- */
+.strip{border-bottom:1px solid var(--rule);background:var(--surface)}
+.strip .wrap{display:flex;align-items:center;gap:clamp(18px,3vw,38px);flex-wrap:wrap;padding-block:20px}
+.strip p{font-family:var(--mono);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
+.strip ul{display:flex;flex-wrap:wrap;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0}
+.strip li{font-family:var(--mono);font-size:.82rem;font-weight:500;color:var(--ink-2);white-space:nowrap}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:clamp(20px,3vw,34px)}
+.pillar{display:flex;flex-direction:column;gap:9px;padding-top:20px;border-top:2px solid var(--accent)}
+.pillar h3{font-family:var(--sans);font-weight:600;font-size:1.02rem;letter-spacing:0}
+.pillar p{color:var(--ink-2);font-size:.94rem}
+
+/* ---------- catalog ---------- */
+.group{margin-bottom:clamp(40px,5vw,68px)}
+.group:last-child{margin-bottom:0}
+.group-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.group-head h3{font-size:var(--step-2)}
+.group-head .count{font-family:var(--mono);font-size:.76rem;color:var(--ink-3);letter-spacing:.1em;margin-left:auto}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3.4vw,46px)}
+.svc-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.svc-grid,.svc-grid.two{grid-template-columns:minmax(0,1fr)}}
+.svc{padding-block:24px 26px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
+.svc .code{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;color:var(--accent)}
+.svc h4{font-family:var(--sans);font-weight:600;font-size:1.04rem;letter-spacing:0;line-height:1.35}
+.svc p{color:var(--ink-2);font-size:.93rem;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.tag{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;
+  padding:3px 8px;border:1px solid var(--rule-strong);border-radius:2px;color:var(--ink-3);
+}
+
+/* ---------- method ---------- */
+.method{background:var(--surface);border-block:1px solid var(--rule)}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:900px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.phases{grid-template-columns:minmax(0,1fr)}}
+.phase{background:var(--surface);padding:26px 24px;display:flex;flex-direction:column;gap:8px}
+.phase .num{
+  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.1em;color:var(--on-accent);
+  background:var(--accent);width:fit-content;padding:3px 9px;border-radius:2px;
+}
+.phase h4{font-family:var(--sans);font-weight:600;font-size:1rem;letter-spacing:0}
+.phase p{color:var(--ink-2);font-size:.91rem}
+
+/* ---------- severity table ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+@media (max-width:880px){.split{grid-template-columns:minmax(0,1fr)}}
+.table-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:430px;font-size:.88rem}
+caption{text-align:left;padding:14px 18px;font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--rule);background:var(--surface-2)}
+th,td{text-align:left;padding:11px 18px;border-bottom:1px solid var(--rule)}
+thead th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono);font-size:.82rem}
+.sev{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.sev::before{content:"";width:3px;height:15px;border-radius:1px;background:currentColor}
+.sev-crit{color:var(--crit)}.sev-high{color:var(--high)}.sev-med{color:var(--med)}.sev-low{color:var(--low)}.sev-info{color:var(--info)}
+
+.deliver{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.deliver li{display:flex;gap:14px;padding-block:14px;border-bottom:1px solid var(--rule);font-size:.95rem}
+.deliver li:last-child{border-bottom:0}
+.deliver svg{flex:none;margin-top:4px;color:var(--accent)}
+.deliver b{font-weight:600;display:block}
+.deliver span{color:var(--ink-2);font-size:.9rem}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:clamp(28px,4vw,56px)}
+details{border-bottom:1px solid var(--rule);padding-block:6px}
+summary{
+  cursor:pointer;list-style:none;padding-block:14px;font-weight:600;font-size:.98rem;
+  display:flex;align-items:center;gap:14px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--accent);font-weight:500;font-size:1.15rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:16px;color:var(--ink-2);font-size:.93rem;max-width:60ch}
+
+/* ---------- cta ---------- */
+.cta{background:var(--accent-deep);color:#F2F7FB}
+:root[data-theme="dark"] .cta{background:var(--surface-2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cta{background:var(--surface-2)}}
+.cta h2{font-size:var(--step-3);color:inherit}
+.cta .eyebrow{color:#9ACCEE}
+.cta p{color:#C9DCEA;max-width:56ch}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,60px);align-items:start}
+@media (max-width:880px){.cta-grid{grid-template-columns:minmax(0,1fr)}}
+.cta .btn-primary{background:#F2F7FB;color:#0B3D63}
+.cta .btn-primary:hover{background:#FFFFFF}
+.cta .btn-ghost{border-color:rgba(242,247,251,.36);color:#F2F7FB}
+.cta .btn-ghost:hover{border-color:#F2F7FB;color:#FFFFFF}
+.contact-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.contact-list li{padding-block:13px;border-bottom:1px solid rgba(242,247,251,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-list li:last-child{border-bottom:0}
+.contact-list dt,.contact-list .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#9ACCEE}
+.contact-list .v{font-weight:500;text-align:right}
+.contact-list a{color:#F2F7FB}
+.placeholder-note{
+  margin-top:18px;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;
+  color:#9ACCEE;border-left:2px solid rgba(154,204,238,.5);padding-left:12px;line-height:1.7;
+}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);background:var(--surface)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:30px;font-size:.85rem;color:var(--ink-3)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--ink-3);text-decoration:none}
+footer a:hover{color:var(--accent)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3.5l10.5 3.9v9.1c0 6.4-4.4 11-10.5 12.5C9.9 27.5 5.5 22.9 5.5 16.5V7.4L16 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".85"/>
+        <path d="M11.4 16.3l3.4 3.4 6.1-6.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><b>Security Test Service</b><span>securitytestservice.com</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#method">Methodology</a>
+      <a href="#reporting">Reporting</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Request a scope</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Independent offensive security</p>
+        <h1>We break your systems on a schedule, so nobody else does it <em>on theirs</em>.</h1>
+        <p class="lede">Security Test Service runs manual, evidence-driven penetration tests across twenty disciplines — web and mobile applications, APIs, internal and external networks, cloud and container estates, staff, premises, and full adversary simulation. Every finding arrives with reproduction steps, a CVSS v4.0 score, and a fix you can actually ship.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Request a scoping call</a>
+          <a class="btn btn-ghost" href="#services">Browse the test catalog</a>
+        </div>
+        <p class="hero-note">CREST-aligned methodology · OSCP / CRTO / GWAPT-certified testers · Retest included</p>
+      </div>
+
+      <div class="scope-card" aria-label="Example engagement summary">
+        <header><span><span class="dot"></span>Engagement snapshot</span><span>EXAMPLE</span></header>
+        <dl>
+          <div class="scope-row"><dt>Assessment</dt><dd>Web app + API, grey box</dd></div>
+          <div class="scope-row"><dt>Scope</dt><dd>2 domains · 148 endpoints</dd></div>
+          <div class="scope-row"><dt>Test window</dt><dd>8 business days</dd></div>
+          <div class="scope-row"><dt>Standards</dt><dd>OWASP ASVS 4.0 L2</dd></div>
+          <div class="scope-row"><dt>Findings</dt><dd>1 critical · 4 high · 9 medium</dd></div>
+          <div class="scope-row"><dt>Report delivered</dt><dd>Day 11</dd></div>
+          <div class="scope-row"><dt>Free retest by</dt><dd>Day 90</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARDS STRIP -->
+  <div class="strip">
+    <div class="wrap">
+      <p>Tested against</p>
+      <ul>
+        <li>OWASP ASVS</li>
+        <li>OWASP MASVS</li>
+        <li>PTES</li>
+        <li>NIST SP 800-115</li>
+        <li>MITRE ATT&amp;CK</li>
+        <li>CIS Benchmarks</li>
+        <li>OSSTMM</li>
+        <li>PCI DSS 4.0 §11.4</li>
+        <li>ISO 27001 A.8.8</li>
+        <li>SOC 2 CC7.1</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why teams bring us in</p>
+        <h2>Scanners find patterns. People find business logic.</h2>
+        <p>Automated tooling gets you to the starting line. Everything past it — chained privilege escalation, broken authorization between tenants, a workflow that lets a user approve their own refund — takes a human who understands what your application is for.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Manual-first testing</h3>
+          <p>Tooling handles coverage and enumeration. Exploitation, chaining, and business-logic abuse are done by hand by a named tester you can talk to directly.</p>
+        </div>
+        <div class="pillar">
+          <h3>Findings you can act on</h3>
+          <p>Every issue ships with request/response evidence, a reproduction path, affected assets, and a concrete remediation — not a CVE number and a link.</p>
+        </div>
+        <div class="pillar">
+          <h3>No surprise invoices</h3>
+          <p>Fixed-price engagements scoped before kickoff. Remediation retests inside 90 days are included, and so is the attestation letter your customers ask for.</p>
+        </div>
+        <div class="pillar">
+          <h3>Safe by design</h3>
+          <p>Rules of engagement agreed in writing, destructive tests excluded unless explicitly authorised, out-of-hours windows available, and a live escalation channel throughout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE CATALOG -->
+  <section id="services" style="background:var(--surface);border-block:1px solid var(--rule)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Test catalog · 20 disciplines</p>
+        <h2>Every kind of cyber testing, under one engagement</h2>
+        <p>Buy a single assessment or combine several into one scope and one report. Codes below are the reference identifiers used in your statement of work.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Application Security</h3><span class="count">APP · 5 services</span></div>
+        <div class="svc-grid">
+          <article class="svc">
+            <span class="code">APP-01</span>
+            <h4>Web Application Penetration Testing</h4>
+            <p>Authenticated, multi-role testing of your web application for injection, broken access control, authentication and session flaws, SSRF, insecure deserialization, and business-logic abuse that scanners cannot reason about.</p>
+            <div class="tags"><span class="tag">OWASP Top 10</span><span class="tag">ASVS L1–L3</span><span class="tag">Grey / white box</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">APP-02</span>
+            <h4>API &amp; Web Services Testing</h4>
+            <p>REST, GraphQL, gRPC and SOAP endpoints tested for broken object-level and function-level authorization, mass assignment, rate-limit bypass, token replay, and schema introspection leakage.</p>
+            <div class="tags"><span class="tag">OWASP API Top 10</span><span class="tag">OpenAPI-driven</span><span class="tag">BOLA / BFLA</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">APP-03</span>
+            <h4>Mobile Application Testing</h4>
+            <p>iOS and Android binaries assessed on-device: insecure local storage, keychain and keystore misuse, certificate pinning bypass, exported components, runtime manipulation, and backend API exposure.</p>
+            <div class="tags"><span class="tag">OWASP MASVS</span><span class="tag">Jailbreak / root</span><span class="tag">Static + dynamic</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">APP-04</span>
+            <h4>Secure Source Code Review</h4>
+            <p>Manual review of authentication, authorization, cryptography, input handling and secrets management in your codebase, guided by static analysis but validated line by line to remove the false positives.</p>
+            <div class="tags"><span class="tag">SAST-assisted</span><span class="tag">Language-agnostic</span><span class="tag">Dependency audit</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">APP-05</span>
+            <h4>Thick Client &amp; Desktop Testing</h4>
+            <p>Installed Windows, macOS and Linux applications tested for insecure IPC, DLL hijacking, hardcoded credentials, local privilege escalation, and unprotected client-server protocols.</p>
+            <div class="tags"><span class="tag">Binary analysis</span><span class="tag">Traffic interception</span><span class="tag">Privilege escalation</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Network &amp; Infrastructure</h3><span class="count">NET · 4 services</span></div>
+        <div class="svc-grid two">
+          <article class="svc">
+            <span class="code">NET-01</span>
+            <h4>External Network Penetration Testing</h4>
+            <p>Your internet-facing perimeter mapped and attacked the way an unauthenticated outsider would: exposed services, unpatched edge devices, VPN and mail misconfiguration, forgotten hosts, and credential exposure.</p>
+            <div class="tags"><span class="tag">Black box</span><span class="tag">Attack-surface mapping</span><span class="tag">NIST SP 800-115</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">NET-02</span>
+            <h4>Internal Network Penetration Testing</h4>
+            <p>Starting from a standard workstation or network drop, we model the attacker who is already inside: lateral movement, relay and poisoning attacks, credential harvesting, and the path to domain compromise.</p>
+            <div class="tags"><span class="tag">Assumed breach</span><span class="tag">Lateral movement</span><span class="tag">Segmentation check</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">NET-03</span>
+            <h4>Active Directory Security Assessment</h4>
+            <p>Focused review of AD and Entra ID: delegation abuse, Kerberoasting and AS-REP roasting, ACL misconfiguration, certificate services (ADCS) escalation paths, tiering failures, and stale privileged accounts.</p>
+            <div class="tags"><span class="tag">ADCS paths</span><span class="tag">Kerberos abuse</span><span class="tag">Hybrid identity</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">NET-04</span>
+            <h4>Wireless Network Testing</h4>
+            <p>802.11 estates assessed for weak WPA2/WPA3 configuration, PMKID and handshake capture, EAP misconfiguration, rogue and evil-twin access points, and guest-to-corporate network bleed.</p>
+            <div class="tags"><span class="tag">WPA2 / WPA3</span><span class="tag">802.1X / EAP</span><span class="tag">Rogue AP detection</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Cloud, Container &amp; Pipeline</h3><span class="count">CLD · 3 services</span></div>
+        <div class="svc-grid">
+          <article class="svc">
+            <span class="code">CLD-01</span>
+            <h4>Cloud Configuration Review</h4>
+            <p>AWS, Azure and Google Cloud tenancies reviewed against CIS Foundations: over-permissive IAM roles and trust policies, public storage, unencrypted data stores, absent logging, and privilege-escalation paths between services.</p>
+            <div class="tags"><span class="tag">AWS / Azure / GCP</span><span class="tag">CIS Foundations</span><span class="tag">IAM escalation</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">CLD-02</span>
+            <h4>Container &amp; Kubernetes Testing</h4>
+            <p>Cluster and image security end to end: RBAC review, privileged workloads and host mounts, container escape paths, admission-control gaps, secrets handling, and registry image composition.</p>
+            <div class="tags"><span class="tag">Kubernetes RBAC</span><span class="tag">Container escape</span><span class="tag">Image scanning</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">CLD-03</span>
+            <h4>CI/CD &amp; Software Supply Chain Assessment</h4>
+            <p>Build pipelines assessed for poisoned dependencies, unsigned artifacts, over-scoped runner credentials, workflow injection, branch-protection bypass, and secrets leaking through build logs.</p>
+            <div class="tags"><span class="tag">SLSA levels</span><span class="tag">SBOM review</span><span class="tag">Runner isolation</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>People &amp; Premises</h3><span class="count">HUM · 2 services</span></div>
+        <div class="svc-grid two">
+          <article class="svc">
+            <span class="code">HUM-01</span>
+            <h4>Social Engineering &amp; Phishing Simulation</h4>
+            <p>Targeted phishing, vishing and SMS campaigns built from real open-source reconnaissance, measuring click, credential-submission and report rates — plus whether your detection and response actually fired.</p>
+            <div class="tags"><span class="tag">Phishing / vishing</span><span class="tag">MFA fatigue</span><span class="tag">Awareness metrics</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">HUM-02</span>
+            <h4>Physical Security Assessment</h4>
+            <p>Authorised attempts to enter your premises: tailgating, badge cloning, lock and door bypass, reception pretexting, and what an intruder can reach once inside — unlocked workstations, network ports, printed data.</p>
+            <div class="tags"><span class="tag">RFID cloning</span><span class="tag">Tailgating</span><span class="tag">Clean-desk audit</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Adversary Simulation</h3><span class="count">ADV · 3 services</span></div>
+        <div class="svc-grid">
+          <article class="svc">
+            <span class="code">ADV-01</span>
+            <h4>Red Team Operations</h4>
+            <p>A goal-oriented, multi-week campaign against a defined objective — cardholder data, source code, the finance system — using stealth, custom tooling and any combination of digital, physical and human vectors.</p>
+            <div class="tags"><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Objective-based</span><span class="tag">Covert</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">ADV-02</span>
+            <h4>Purple Team Exercises</h4>
+            <p>Attack techniques executed side by side with your defenders, one at a time, to measure exactly which detections fire, which alerts are triaged, and which ATT&amp;CK techniques pass through unseen.</p>
+            <div class="tags"><span class="tag">Detection coverage</span><span class="tag">SIEM tuning</span><span class="tag">Collaborative</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">ADV-03</span>
+            <h4>Ransomware Readiness &amp; Assumed Breach</h4>
+            <p>A safe, non-destructive simulation of ransomware operator tradecraft — initial foothold, discovery, credential theft, backup targeting and staged exfiltration — to test containment before it is tested for you.</p>
+            <div class="tags"><span class="tag">Non-destructive</span><span class="tag">Backup resilience</span><span class="tag">Exfil simulation</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Emerging &amp; Specialised</h3><span class="count">SPC · 3 services</span></div>
+        <div class="svc-grid">
+          <article class="svc">
+            <span class="code">SPC-01</span>
+            <h4>IoT &amp; Embedded Device Testing</h4>
+            <p>Hardware and firmware assessed together: debug interfaces (UART/JTAG), firmware extraction and analysis, hardcoded keys, insecure update mechanisms, and the radio and cloud channels the device talks over.</p>
+            <div class="tags"><span class="tag">Firmware analysis</span><span class="tag">UART / JTAG</span><span class="tag">BLE / Zigbee</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">SPC-02</span>
+            <h4>OT / ICS &amp; SCADA Assessment</h4>
+            <p>Passive-first testing of industrial environments — asset discovery, protocol and segmentation review, Purdue-model validation, and safe evaluation of PLC and HMI exposure without touching production control.</p>
+            <div class="tags"><span class="tag">IEC 62443</span><span class="tag">Purdue model</span><span class="tag">Passive discovery</span></div>
+          </article>
+          <article class="svc">
+            <span class="code">SPC-03</span>
+            <h4>AI &amp; LLM Application Testing</h4>
+            <p>Testing for prompt injection (direct and indirect), tool and function-call abuse, training and retrieval data leakage, insecure output handling, and excessive agency in agentic workflows and RAG pipelines.</p>
+            <div class="tags"><span class="tag">OWASP LLM Top 10</span><span class="tag">Prompt injection</span><span class="tag">Agent tooling</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section id="method" class="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How an engagement runs</p>
+        <h2>Six phases, agreed in writing before anyone touches a keyboard</h2>
+        <p>The sequence below is fixed. What changes between engagements is depth, duration and the rules of engagement we set with you in phase one.</p>
+      </div>
+      <div class="phases">
+        <div class="phase"><span class="num">01</span><h4>Scoping &amp; authorisation</h4><p>Targets, exclusions, test windows, emergency contacts and destructive-test limits are agreed and signed. You get a fixed price and a start date.</p></div>
+        <div class="phase"><span class="num">02</span><h4>Reconnaissance &amp; mapping</h4><p>Open-source intelligence, asset discovery and full enumeration of the in-scope attack surface, including assets you may not know you own.</p></div>
+        <div class="phase"><span class="num">03</span><h4>Vulnerability discovery</h4><p>Automated coverage plus manual analysis to identify weaknesses, with every candidate finding verified by hand before it goes near the report.</p></div>
+        <div class="phase"><span class="num">04</span><h4>Exploitation &amp; chaining</h4><p>Controlled exploitation to prove real impact, then chaining low-severity issues into the escalation paths that actually threaten the business.</p></div>
+        <div class="phase"><span class="num">05</span><h4>Reporting &amp; debrief</h4><p>Report delivered within three business days of test close, followed by a live walkthrough for engineering and a separate summary for leadership.</p></div>
+        <div class="phase"><span class="num">06</span><h4>Remediation retest</h4><p>Once you have shipped fixes, we retest every finding and reissue the report with updated status — included free within 90 days of delivery.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTING -->
+  <section id="reporting">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What you actually receive</p>
+        <h2>A report your engineers use and your auditors accept</h2>
+      </div>
+      <div class="split">
+        <div>
+          <div class="table-scroll">
+            <table>
+              <caption>Severity bands &amp; notification commitments</caption>
+              <thead>
+                <tr><th scope="col">Severity</th><th scope="col">CVSS v4.0</th><th scope="col">You are told</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="sev sev-crit">Critical</span></td><td class="num">9.0 – 10.0</td><td>Immediately, by phone</td></tr>
+                <tr><td><span class="sev sev-high">High</span></td><td class="num">7.0 – 8.9</td><td>Within 4 hours</td></tr>
+                <tr><td><span class="sev sev-med">Medium</span></td><td class="num">4.0 – 6.9</td><td>In the report</td></tr>
+                <tr><td><span class="sev sev-low">Low</span></td><td class="num">0.1 – 3.9</td><td>In the report</td></tr>
+                <tr><td><span class="sev sev-info">Informational</span></td><td class="num">0.0</td><td>Appendix</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:18px;color:var(--ink-3);font-size:.86rem">Critical findings are escalated the moment they are confirmed — we do not sit on them until report day.</p>
+        </div>
+        <ul class="deliver">
+          <li><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Executive summary</b><span>Two pages of business risk and posture, written for people who will never read a payload.</span></span></li>
+          <li><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Technical findings</b><span>Affected assets, full reproduction steps, request/response evidence, and CVSS v4.0 vector strings.</span></span></li>
+          <li><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Prioritised remediation plan</b><span>Ordered by exploitability and business impact, with specific fixes rather than generic advice.</span></span></li>
+          <li><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Machine-readable findings</b><span>CSV, JSON and Jira-ready exports so issues land in your backlog without retyping.</span></span></li>
+          <li><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Retest report</b><span>Every finding re-verified after your fixes, with closed/open status and residual risk.</span></span></li>
+          <li><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Attestation letter</b><span>A shareable, one-page letter of testing for customers, insurers and auditors — no confidential detail.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:var(--surface);border-block:1px solid var(--rule)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Before you ask</p>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How long does a typical test take?</summary>
+          <p>A single web application is usually five to ten business days of testing. External network tests run three to five days. Red team operations run three to six weeks. We give you an exact duration and price at scoping, before you commit.</p>
+        </details>
+        <details>
+          <summary>Will testing take our production systems down?</summary>
+          <p>No. Denial-of-service and other destructive techniques are excluded by default and only run against a staging environment with explicit written authorisation. High-volume activity can be scheduled outside business hours, and you have a live escalation contact throughout.</p>
+        </details>
+        <details>
+          <summary>Black box, grey box or white box?</summary>
+          <p>Grey box gives most organisations the best value: we get credentials and documentation, so time goes into finding flaws rather than guessing at the application. Black box better simulates an outsider; white box with source access finds the most per day spent.</p>
+        </details>
+        <details>
+          <summary>Who actually performs the test?</summary>
+          <p>Named, in-house senior testers holding OSCP, OSWE, CRTO, GWAPT or equivalent certifications. Nothing is subcontracted or offshored, and you can speak to your tester directly during the engagement.</p>
+        </details>
+        <details>
+          <summary>Does this satisfy our compliance requirement?</summary>
+          <p>Our engagements map to PCI DSS 4.0 requirement 11.4, ISO 27001 control A.8.8, SOC 2 CC7.1 and HIPAA §164.308(a)(8). The attestation letter and report are written so assessors accept them as evidence.</p>
+        </details>
+        <details>
+          <summary>How is our data handled?</summary>
+          <p>All evidence is stored encrypted in a dedicated tenancy, restricted to the engagement team, and destroyed on a schedule you set — 30, 90 or 180 days after report delivery. NDAs are signed before scoping begins.</p>
+        </details>
+        <details>
+          <summary>How often should we test?</summary>
+          <p>Annually as a floor, and after any significant architectural change, new external service, or acquisition. Teams shipping continuously typically move to quarterly application testing with continuous external attack-surface monitoring between engagements.</p>
+        </details>
+        <details>
+          <summary>What do you need from us to start?</summary>
+          <p>A list of in-scope targets, a signed authorisation form, test credentials for each user role, and a technical point of contact. For cloud reviews we also need read-only audit access. Most engagements start within two weeks of scoping.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="cta">
+    <div class="wrap cta-grid">
+      <div>
+        <p class="eyebrow">Start here</p>
+        <h2 style="margin-block:14px 16px">Tell us what you want tested. We'll tell you what it takes.</h2>
+        <p>Scoping calls run about thirty minutes and cost nothing. You leave with a recommended test type, a duration, and a fixed price — whether or not you go ahead with us.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:hello@securitytestservice.com?subject=Scoping%20request&amp;body=Organisation%3A%0ATest%20type(s)%20of%20interest%3A%0AIn-scope%20targets%3A%0ATimeframe%3A%0ACompliance%20driver%20(if%20any)%3A%0A">Email a scoping request</a>
+          <a class="btn btn-ghost" href="tel:+15550138420">Call the team</a>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><span class="v"><a href="mailto:hello@securitytestservice.com">hello@securitytestservice.com</a></span></li>
+        <li><span class="k">Phone</span><span class="v"><a href="tel:+15550138420">+1 (555) 013-8420</a></span></li>
+        <li><span class="k">Disclosure</span><span class="v"><a href="mailto:security@securitytestservice.com">security@securitytestservice.com</a></span></li>
+        <li><span class="k">Hours</span><span class="v">Mon–Fri, 08:00–18:00 CT</span></li>
+        <li><span class="k">Emergency</span><span class="v">24/7 for active incidents</span></li>
+        <li><span class="k">Response time</span><span class="v">Within one business day</span></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="placeholder-note">PLACEHOLDER CONTACT DETAILS — replace the email addresses and the phone number above (and in the two buttons) with your live details before publishing.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Security Test Service · securitytestservice.com</p>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#method">Methodology</a>
+      <a href="#reporting">Reporting</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:security@securitytestservice.com">Responsible disclosure</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
